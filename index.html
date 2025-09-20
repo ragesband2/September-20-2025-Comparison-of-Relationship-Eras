@@ -1,0 +1,268 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relationship Era Comparison</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"></link>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f2f5;
+        }
+        
+        .glow-effect {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            }
+            to {
+                box-shadow: 0 0 20px rgba(255, 255, 255, 0.8), 0 0 30px rgba(255, 255, 255, 0.6);
+            }
+        }
+        
+        .hue-shift {
+            animation: hueShift 2s ease-in-out infinite;
+        }
+        
+        @keyframes hueShift {
+            0% { filter: hue-rotate(0deg); }
+            50% { filter: hue-rotate(180deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+        
+        .image-container {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1000;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+        
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mx-auto px-4 py-8">
+        <h1 class="text-3xl font-bold text-center mb-8">Comparison of Relationship Eras</h1>
+        
+        <table class="w-full border-collapse shadow-lg rounded-lg overflow-hidden">
+            <thead class="bg-gray-800 text-white">
+                <tr>
+                    <th class="p-4 text-left">Era</th>
+                    <th class="p-4 text-left">Reasons for Open Relationship Preference</th>
+                    <th class="p-4 text-left">Visual Representation</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="border-b hover:bg-gray-100 cursor-pointer transition-all duration-300" data-era="monogamy">
+                    <td class="p-4 font-semibold">Monogamy Era</td>
+                    <td class="p-4">
+                        <ol class="list-decimal pl-5 space-y-2">
+                            <li>Feeling trapped in traditional expectations</li>
+                            <li>Lack of personal freedom within committed relationships</li>
+                            <li>Desire for exploration beyond one partner</li>
+                            <li>Frustration with possessiveness and jealousy</li>
+                            <li>Need for emotional variety and connection</li>
+                            <li>Boredom with predictable relationship patterns</li>
+                            <li>Desire for authentic connections without labels</li>
+                            <li>Challenging societal norms that limit love expression</li>
+                            <li>Seeking multiple perspectives on life and relationships</li>
+                            <li>Prioritizing self-discovery over relationship obligations</li>
+                        </ol>
+                    </td>
+                    <td class="p-4">
+                        <img src="https://picsum.photos/seed/monogamy/100/100.jpg" alt="Monogamy" class="rounded-md">
+                    </td>
+                </tr>
+                
+                <tr class="border-b hover:bg-gray-100 cursor-pointer transition-all duration-300" data-era="bigamy">
+                    <td class="p-4 font-semibold">Bigamy Era</td>
+                    <td class="p-4">
+                        <ol class="list-decimal pl-5 space-y-2">
+                            <li>Exploring alternative relationship structures</li>
+                            <li>Challenging legal and social boundaries</li>
+                            <li>Desire for deep connections with multiple partners</li>
+                            <li>Rebellion against conventional relationship rules</li>
+                            <li>Seeking fulfillment beyond societal limitations</li>
+                            <li>Understanding different relationship dynamics simultaneously</li>
+                            <li>Personal growth through diverse relationship experiences</li>
+                            <li>Breaking free from monogamous constraints</li>
+                            <li>Creating unique relationship ecosystems</li>
+                            <li>Authentic self-expression in love and partnership</li>
+                        </ol>
+                    </td>
+                    <td class="p-4">
+                        <img src="https://picsum.photos/seed/bigamy/100/100.jpg" alt="Bigamy" class="rounded-md">
+                    </td>
+                </tr>
+                
+                <tr class="border-b hover:bg-gray-100 cursor-pointer transition-all duration-300" data-era="ex">
+                    <td class="p-4 font-semibold">Ex Era</td>
+                    <td class="p-4">
+                        <ol class="list-decimal pl-5 space-y-2">
+                            <li>Healing from past relationship traumas</li>
+                            <li>Learning to set healthy boundaries with former partners</li>
+                            <li>Understanding what went wrong in previous relationships</li>
+                            <li>Gaining clarity on personal needs and desires</li>
+                            <li>Building confidence after heartbreak</li>
+                            <li>Developing emotional resilience</li>
+                            <li>Recognizing red flags earlier in new relationships</li>
+                            <li>Cultivating self-love and independence</li>
+                            <li>Transforming pain into wisdom</li>
+                            <li>Opening up to new possibilities without baggage</li>
+                        </ol>
+                    </td>
+                    <td class="p-4">
+                        <img src="https://picsum.photos/seed/ex/100/100.jpg" alt="Ex Relationships" class="rounded-md">
+                    </td>
+                </tr>
+                
+                <tr class="hover:bg-gray-100 cursor-pointer transition-all duration-300" data-era="open-closed">
+                    <td class="p-4 font-semibold">Open vs Closed Relationship</td>
+                    <td class="p-4">
+                        <ol class="list-decimal pl-5 space-y-2">
+                            <li>Freedom to explore connections while maintaining primary commitment</li>
+                            <li>Honest communication about desires and boundaries</li>
+                            <li>Avoiding secrecy and hidden relationships</li>
+                            <li>Reducing jealousy through transparency</li>
+                            <li>Personal growth through diverse experiences</li>
+                            <li>Mutual respect for individual autonomy</li>
+                            <li>Building trust through vulnerability</li>
+                            <li>Expanding emotional capacity and understanding</li>
+                            <li>Creating customized relationship agreements</li>
+                            <li>Embracing love in its many forms</li>
+                        </ol>
+                    </td>
+                    <td class="p-4">
+                        <img src="https://picsum.photos/seed/open-closed/100/100.jpg" alt="Open vs Closed" class="rounded-md">
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="mt-8 bg-white p-6 rounded-lg shadow-md">
+            <h2 class="text-xl font-semibold mb-4">About This Comparison</h2>
+            <p class="text-gray-700 leading-relaxed">
+                This table explores different relationship eras and the motivations behind preferring open relationships. It reflects personal experiences with monogamy, exploring alternative structures, dealing with past relationships, and ultimately choosing open relationship models. The content emphasizes learning from past experiences, setting boundaries, and seeking authentic connections.
+            </p>
+        </div>
+    </div>
+    
+    <!-- Image Modal -->
+    <div class="overlay" id="overlay"></div>
+    <div class="image-container" id="imageContainer">
+        <button class="absolute top-2 right-2 text-gray-500 hover:text-gray-700" onclick="closeImage()">×</button>
+        <img id="modalImage" src="" alt="" class="max-w-full h-auto rounded">
+        <p id="imageCaption" class="mt-2 text-sm text-gray-600"></p>
+    </div>
+
+    <script>
+        // Initialize speech synthesis
+        const synth = window.speechSynthesis;
+        let currentUtterance = null;
+        
+        // Table row click handler
+        document.querySelectorAll('tr[data-era]').forEach(row => {
+            row.addEventListener('click', function() {
+                const era = this.getAttribute('data-era');
+                const imageSrc = this.querySelector('img').src;
+                const caption = this.cells[1].textContent.trim();
+                
+                showImage(imageSrc, caption);
+                speakText(caption);
+                applyEffects(this);
+            });
+        });
+        
+        function showImage(src, caption) {
+            const overlay = document.getElementById('overlay');
+            const container = document.getElementById('imageContainer');
+            const modalImage = document.getElementById('modalImage');
+            const imageCaption = document.getElementById('imageCaption');
+            
+            modalImage.src = src;
+            imageCaption.textContent = caption;
+            
+            overlay.style.display = 'block';
+            container.style.display = 'block';
+            
+            // Apply effects to the image
+            setTimeout(() => {
+                modalImage.classList.add('hue-shift', 'glow-effect');
+            }, 100);
+        }
+        
+        function closeImage() {
+            const overlay = document.getElementById('overlay');
+            const container = document.getElementById('imageContainer');
+            const modalImage = document.getElementById('modalImage');
+            
+            overlay.style.display = 'none';
+            container.style.display = 'none';
+            modalImage.classList.remove('hue-shift', 'glow-effect');
+            
+            if (currentUtterance) {
+                synth.cancel();
+                currentUtterance = null;
+            }
+        }
+        
+        function speakText(text) {
+            if (synth.speaking) {
+                synth.cancel();
+            }
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = 0.9;
+            utterance.pitch = 1;
+            utterance.volume = 1;
+            
+            synth.speak(utterance);
+            currentUtterance = utterance;
+        }
+        
+        function applyEffects(element) {
+            element.classList.add('hue-shift', 'glow-effect');
+            
+            // Change colors repeatedly
+            let colorIndex = 0;
+            const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#ffeaa7'];
+            
+            const interval = setInterval(() => {
+                element.style.backgroundColor = colors[colorIndex % colors.length];
+                colorIndex++;
+            }, 200);
+            
+            // Remove effects after 2 seconds
+            setTimeout(() => {
+                clearInterval(interval);
+                element.classList.remove('hue-shift', 'glow-effect');
+                element.style.backgroundColor = '';
+            }, 2000);
+        }
+        
+        // Close modal when clicking overlay
+        document.getElementById('overlay').addEventListener('click', closeImage);
+    </script>
+</body>
+</html>
